@@ -32,8 +32,8 @@ export HTTP_PROXY="${http_proxy}"
 export HTTPS_PROXY="${https_proxy}"
 echo "[SERVER] http_proxy=${http_proxy}"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 export PYTHONPATH="${XR0_ROOT}:${PYTHONPATH:-}"
 # Allow HuggingFace download for vlm_processor_path; set HF_HUB_OFFLINE=1 for fully offline deploy

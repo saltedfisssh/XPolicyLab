@@ -19,8 +19,8 @@ BENCH_ROOT="$(cd "${XPL_ROOT}/.." && pwd)"
 policy_name="$(basename "${SCRIPT_DIR}")"
 yaml_file="${XPL_ROOT}/policy/${policy_name}/deploy.yml"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 action_dim=$(
     PYTHONPATH="${XPL_ROOT}" python -c "

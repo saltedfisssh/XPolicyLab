@@ -43,8 +43,8 @@ echo -e "\033[33m[SERVER] GPU=${policy_gpu_id} host=${policy_server_host} port=$
 echo -e "\033[33m[SERVER] task_name=${task_name} ckpt_name=${ckpt_name} ckpt_run_id=${ckpt_run_id}\033[0m"
 echo -e "\033[33m[SERVER] checkpoint_path=${checkpoint_path}\033[0m"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 cd "${SCRIPT_DIR}/LDA-1B"
 
 exec env \

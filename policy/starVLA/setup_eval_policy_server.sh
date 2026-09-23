@@ -170,6 +170,10 @@ fi
 # the two installation styles.
 # shellcheck source=scripts/activate_policy_env.sh
 source "${SCRIPT_DIR}/scripts/activate_policy_env.sh"
+if [[ "${policy_conda_env}" == uv ]]; then
+    source "${XPL_ROOT}/utils/activate_env.sh"
+    policy_conda_env="$(xpl_resolve_venv uv "${SCRIPT_DIR}" "${SCRIPT_DIR}/deploy.yml")"
+fi
 starvla_activate_policy_env "${policy_conda_env}"
 
 (

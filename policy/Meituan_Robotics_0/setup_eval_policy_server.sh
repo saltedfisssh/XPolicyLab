@@ -30,13 +30,9 @@ action_dim=$(bash "${UTILS_DIR}/get_action_dim.sh" "${BENCH_ROOT}" "${env_cfg_ty
 if [[ -x "${policy_conda_env}/bin/python" ]]; then
     policy_python="${policy_conda_env}/bin/python"
 else
-    if ! command -v conda >/dev/null 2>&1; then
-        echo "[SERVER][ERROR] conda is required when policy_conda_env is an environment name: ${policy_conda_env}" >&2
-        exit 1
-    fi
-    source "$(conda info --base)/etc/profile.d/conda.sh"
-    conda activate "${policy_conda_env}"
-    policy_python="$(command -v python)"
+    source "${XPL_ROOT}/utils/activate_env.sh"
+    xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
+    policy_python="${XPL_ENV_PYTHON}"
 fi
 
 overrides=(

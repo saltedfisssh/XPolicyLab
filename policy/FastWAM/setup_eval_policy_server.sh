@@ -72,8 +72,8 @@ echo -e "\033[33m[SERVER] checkpoint_path: ${checkpoint_path:-<dummy-policy>}\03
 echo -e "\033[33m[SERVER] dataset_stats_path: ${dataset_stats_path}\033[0m"
 echo -e "\033[33m[SERVER] policy_server_host=${policy_server_host} policy_server_port=${policy_server_port}\033[0m"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 action_dim=$(bash "${UTILS_DIR}/get_action_dim.sh" "${BENCH_ROOT}" "${env_cfg_type}")
 echo -e "\033[33m[SERVER] action_dim=${action_dim}\033[0m"

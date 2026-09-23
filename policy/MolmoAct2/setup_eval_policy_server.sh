@@ -49,13 +49,17 @@ PYENV
         fi
         policy_uv_env_path="$(cd "${policy_uv_env_path}" && pwd)"
     fi
-    if [[ ! -f "${policy_uv_env_path}/.venv/bin/activate" ]]; then
-        echo "[SERVER][ERROR] uv venv not found: ${policy_uv_env_path}/.venv" >&2
+    source "${XPL_ROOT}/utils/activate_env.sh"
+    policy_venv_path="$(xpl_resolve_venv "${policy_uv_env_path}" "${SCRIPT_DIR}")"
+    xpl_activate_env "${policy_venv_path}" "${SCRIPT_DIR}"
+    policy_uv_env_path="$(dirname "${policy_venv_path}")"
+    if [[ ! -f "${policy_venv_path}/bin/activate" ]]; then
+        echo "[SERVER][ERROR] uv venv not found: ${policy_venv_path}" >&2
         echo "[SERVER][ERROR] Run: bash ${SCRIPT_DIR}/install.sh" >&2
         exit 1
     fi
-    echo "[SERVER] Activating uv environment: ${policy_uv_env_path}/.venv"
-    source "${policy_uv_env_path}/.venv/bin/activate"
+    echo "[SERVER] Activating uv environment: ${policy_venv_path}"
+    source "${policy_venv_path}/bin/activate"
     PYTHON_BIN="$(command -v python)"
 else
     CONDA_BASE="$(conda info --base)"

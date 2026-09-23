@@ -110,8 +110,8 @@ echo -e "\033[33m[SERVER] config_name=${config_name}\033[0m"
 echo -e "\033[33m[SERVER] asset_id=${asset_id:-<config default>}\033[0m"
 echo -e "\033[33m[SERVER] policy_server_host=${policy_server_host} policy_server_port=${policy_server_port}\033[0m"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 action_dim=$(bash "${UTILS_DIR}/get_action_dim.sh" "${BENCH_ROOT}" "${env_cfg_type}")
 echo -e "\033[33m[SERVER] env_action_dim=${action_dim}, model_action_dim=${model_action_dim:-<config default>}\033[0m"

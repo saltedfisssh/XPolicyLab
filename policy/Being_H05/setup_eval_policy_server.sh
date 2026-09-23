@@ -64,8 +64,8 @@ echo -e "\033[33m[SERVER] ckpt_run_id=${ckpt_run_id}\033[0m"
 echo -e "\033[33m[SERVER] model_path=${model_path}\033[0m"
 echo -e "\033[33m[SERVER] action_dim=${action_dim}\033[0m"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 export PYTHONPATH="${SCRIPT_DIR}/Being-H:${BENCH_ROOT}:${PYTHONPATH:-}"
 

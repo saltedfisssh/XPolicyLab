@@ -126,8 +126,8 @@ echo -e "\033[33m[SERVER] conda=${policy_conda_env} server=${policy_server_host}
 
 read -r -d '' SERVER_BODY <<'BASH' || true
 set -euo pipefail
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${POLICY_CONDA_ENV}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${POLICY_CONDA_ENV}" "${XPL_ROOT}/policy/AHA_WAM" "${YAML_FILE}"
 export CUDA_VISIBLE_DEVICES="${POLICY_GPU_ID}"
 export PYTHONUNBUFFERED=1
 export PYTHONWARNINGS=ignore::UserWarning

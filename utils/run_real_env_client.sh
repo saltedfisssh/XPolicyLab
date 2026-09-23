@@ -31,11 +31,10 @@ base_cfg="${base_cfg:-${BASE_CFG:-}}"
 
 echo -e "\033[31m[WARN] Real-world evaluation is not supported in the open-source release; attempting real env client startup anyway.\033[0m" >&2
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda deactivate || true
-conda activate "${eval_env_conda_env}"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/activate_env.sh"
+xpl_activate_env "${eval_env_conda_env}" "${root_dir}"
 
-echo -e "\033[34m[CLIENT] Activating Conda environment: ${eval_env_conda_env}\033[0m"
+echo -e "\033[34m[CLIENT] Using environment: ${eval_env_conda_env}\033[0m"
 echo -e "\033[34m[CLIENT] Connecting to server ${policy_server_ip}:${free_port} (real env)...\033[0m"
 echo -e "\033[34m[CLIENT] Watch for green [CONNECTED]; yellow [RECONNECT] means the client is retrying.\033[0m"
 

@@ -124,8 +124,8 @@ trap cleanup EXIT
 echo "[SERVER] resolved EventVLA checkpoint: ${checkpoint_path}"
 echo "[SERVER] policy=${policy_name}, task=${task_name}, policy_server_port=${policy_server_port}, eventvla_port=${eventvla_server_port}"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 (
     cd "${EVENTVLA_ROOT}"

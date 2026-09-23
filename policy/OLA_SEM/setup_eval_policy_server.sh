@@ -18,8 +18,8 @@ WORKSPACE_ROOT="$(cd "${XPL_ROOT}/.." && pwd)"
 wan_path=${OLA_SEM_WAN_PATH:?Set OLA_SEM_WAN_PATH}
 vlm_path=${OLA_SEM_VLM_PATH:?Set OLA_SEM_VLM_PATH}
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${SCRIPT_DIR}/deploy.yml"
 
 exec env \
     PYTHONWARNINGS=ignore::UserWarning \

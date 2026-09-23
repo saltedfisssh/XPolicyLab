@@ -49,7 +49,11 @@ PYENV
 
 if [[ "${policy_conda_env}" == "uv" || "${policy_conda_env}" == */* ]]; then
     policy_uv_env_path="$(resolve_uv_env "${policy_conda_env}")"
-    PYTHON_BIN="${policy_uv_env_path}/.venv/bin/python"
+    source "${XPL_ROOT}/utils/activate_env.sh"
+    policy_venv_path="$(xpl_resolve_venv "${policy_uv_env_path}" "${SCRIPT_DIR}")"
+    xpl_activate_env "${policy_venv_path}" "${SCRIPT_DIR}"
+    policy_uv_env_path="$(dirname "${policy_venv_path}")"
+    PYTHON_BIN="${policy_venv_path}/bin/python"
     echo "[SERVER] Using uv environment: ${policy_uv_env_path}"
 else
     source "$(conda info --base)/etc/profile.d/conda.sh"

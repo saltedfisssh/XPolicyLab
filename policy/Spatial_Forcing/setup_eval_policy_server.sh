@@ -31,9 +31,7 @@ UTILS_DIR="${XPL_ROOT}/utils"
 policy_name="$(basename "${SCRIPT_DIR}")"
 yaml_file="${XPL_ROOT}/policy/${policy_name}/deploy.yml"
 
-CONDA_BASE="$(conda info --base)"
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-YAML_PYTHON="${CONDA_BASE}/bin/python"
+YAML_PYTHON="${ROBODOJO_PYTHON:-$(command -v python3)}"
 
 policy_name="$("${YAML_PYTHON}" - <<PYENV
 import yaml
@@ -100,16 +98,20 @@ PYENV
 }
 
 policy_uv_env_path="$(resolve_uv_env "${policy_uv_env}")"
-if [[ ! -f "${policy_uv_env_path}/.venv/bin/activate" ]]; then
-    echo "[SERVER][ERROR] uv venv not found: ${policy_uv_env_path}/.venv" >&2
+source "${XPL_ROOT}/utils/activate_env.sh"
+policy_venv_path="$(xpl_resolve_venv "${policy_uv_env_path}" "${SCRIPT_DIR}")"
+xpl_activate_env "${policy_venv_path}" "${SCRIPT_DIR}"
+policy_uv_env_path="$(dirname "${policy_venv_path}")"
+if [[ ! -f "${policy_venv_path}/bin/activate" ]]; then
+    echo "[SERVER][ERROR] uv venv not found: ${policy_venv_path}" >&2
     echo "[SERVER][ERROR] Run: bash ${SCRIPT_DIR}/install.sh" >&2
     exit 1
 fi
 
-echo "[SERVER] Activating uv environment: ${policy_uv_env_path}/.venv"
-PYTHON_BIN="${policy_uv_env_path}/.venv/bin/python"
+echo "[SERVER] Activating uv environment: ${policy_venv_path}"
+PYTHON_BIN="${policy_venv_path}/bin/python"
 if [[ ! -x "${PYTHON_BIN}" ]]; then
-    chmod +x "${policy_uv_env_path}/.venv/bin/python"* 2>/dev/null || true
+    chmod +x "${policy_venv_path}/bin/python"* 2>/dev/null || true
 fi
 if [[ ! -x "${PYTHON_BIN}" ]]; then
     echo "[SERVER][ERROR] venv python not executable: ${PYTHON_BIN}" >&2

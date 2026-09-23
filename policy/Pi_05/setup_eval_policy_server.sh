@@ -25,9 +25,7 @@ action_dim=$(bash "${UTILS_DIR}/get_action_dim.sh" "${BENCH_ROOT}" "${env_cfg_ty
 
 echo "[SERVER] policy=${policy_name}, task=${task_name}, port=${policy_server_port}, action_dim=${action_dim}"
 
-CONDA_BASE="$(conda info --base)"
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-YAML_PYTHON="${CONDA_BASE}/bin/python"
+YAML_PYTHON="${ROBODOJO_PYTHON:-$(command -v python3)}"
 
 resolve_uv_env() {
     local raw_path=$1
@@ -55,14 +53,18 @@ PYENV
 }
 
 policy_uv_env_path="$(resolve_uv_env "${policy_uv_env}")"
-if [[ ! -f "${policy_uv_env_path}/.venv/bin/activate" ]]; then
-    echo "[SERVER][ERROR] uv venv not found: ${policy_uv_env_path}/.venv" >&2
+source "${XPL_ROOT}/utils/activate_env.sh"
+policy_venv_path="$(xpl_resolve_venv "${policy_uv_env_path}" "${SCRIPT_DIR}")"
+xpl_activate_env "${policy_venv_path}" "${SCRIPT_DIR}"
+policy_uv_env_path="$(dirname "${policy_venv_path}")"
+if [[ ! -f "${policy_venv_path}/bin/activate" ]]; then
+    echo "[SERVER][ERROR] uv venv not found: ${policy_venv_path}" >&2
     echo "[SERVER][ERROR] Run: bash ${SCRIPT_DIR}/install.sh" >&2
     exit 1
 fi
 
-echo "[SERVER] Activating uv environment: ${policy_uv_env_path}/.venv"
-source "${policy_uv_env_path}/.venv/bin/activate"
+echo "[SERVER] Activating uv environment: ${policy_venv_path}"
+source "${policy_venv_path}/bin/activate"
 PYTHON_BIN="$(command -v python)"
 OPENPI_SRC="${policy_uv_env_path}/src"
 echo "[SERVER] Using python: ${PYTHON_BIN}"

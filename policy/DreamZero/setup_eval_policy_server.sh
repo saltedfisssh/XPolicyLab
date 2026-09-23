@@ -30,18 +30,8 @@ else
     echo "[SERVER] model_path=<auto-resolve from checkpoints>"
 fi
 
-conda_exe="${CONDA_EXE:-$(command -v conda || true)}"
-if [ -z "${conda_exe}" ] && [ -x "/opt/conda/bin/conda" ]; then
-    conda_exe="/opt/conda/bin/conda"
-fi
-if [ -z "${conda_exe}" ]; then
-    echo "[SERVER][ERROR] conda executable not found. Set CONDA_EXE or use /opt/conda/bin/conda." >&2
-    exit 1
-fi
-source "$("${conda_exe}" info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
-export PATH="${CONDA_PREFIX}/bin:${PATH}"
-hash -r
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 export PYTHONPATH="${SCRIPT_DIR}:${DREAMZERO_DIR:-${SCRIPT_DIR}/dreamzero}:${XPL_ROOT}:${PYTHONPATH:-}"
 

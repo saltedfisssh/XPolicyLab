@@ -65,9 +65,9 @@ echo -e "\033[33m[SERVER] policy_server_host=${policy_server_host} policy_server
 if [[ -x "${policy_conda_env}/bin/python" ]]; then
     PYTHON_BIN="${policy_conda_env}/bin/python"
 else
-    source "$(conda info --base)/etc/profile.d/conda.sh"
-    conda activate "${policy_conda_env}"
-    PYTHON_BIN="python"
+    source "${XPL_ROOT}/utils/activate_env.sh"
+    xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
+    PYTHON_BIN="${XPL_ENV_PYTHON}"
 fi
 
 action_dim=$(bash "${UTILS_DIR}/get_action_dim.sh" "${BENCH_ROOT}" "${env_cfg_type}")

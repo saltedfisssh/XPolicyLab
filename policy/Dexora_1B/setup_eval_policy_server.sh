@@ -37,8 +37,8 @@ fi
 echo "[SERVER] policy=${policy_name}, task=${task_name}, server=${policy_server_host}:${policy_server_port}"
 echo "[SERVER] checkpoint_path=${checkpoint_path}"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 exec env \
     PYTHONWARNINGS=ignore::UserWarning \

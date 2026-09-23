@@ -23,7 +23,6 @@ action_dim=$(bash "${UTILS_DIR}/get_action_dim.sh" "${BENCH_ROOT}" "${env_cfg_ty
 
 echo "[SERVER] policy=${policy_name}, task=${task_name}, port=${policy_server_port}, action_dim=${action_dim}"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
 if type deactivate >/dev/null 2>&1 && [[ -n "${VIRTUAL_ENV:-}" ]]; then
     deactivate || true
 fi
@@ -52,13 +51,18 @@ print(path)
 PYENV
 )
     fi
-    echo "[SERVER] Activating uv environment: ${policy_uv_env_path}/.venv"
-    source "${policy_uv_env_path}/.venv/bin/activate"
+    source "${XPL_ROOT}/utils/activate_env.sh"
+    policy_venv_path="$(xpl_resolve_venv "${policy_uv_env_path}" "${SCRIPT_DIR}")"
+    xpl_activate_env "${policy_venv_path}" "${SCRIPT_DIR}"
+    policy_uv_env_path="$(dirname "${policy_venv_path}")"
+    echo "[SERVER] Activating uv environment: ${policy_venv_path}"
+    source "${policy_venv_path}/bin/activate"
     # Avoid shadowing spirit_v15 `utils` by XPolicyLab repo `utils/` on PYTHONPATH.
     export PYTHONPATH="${policy_uv_env_path}:${policy_uv_env_path}/.."
     PYTHON_BIN="$(command -v python)"
 else
     echo "[SERVER] Activating Conda environment: ${policy_conda_env}"
+    source "$(conda info --base)/etc/profile.d/conda.sh"
     conda activate "${policy_conda_env}"
     PYTHON_BIN="${CONDA_PREFIX}/bin/python"
 fi

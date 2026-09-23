@@ -54,8 +54,8 @@ fi
 # XPolicyLab parent for `import XPolicyLab.*` plus the vendored A1.5 source.
 export PYTHONPATH="${BENCH_ROOT}:${LEROBOT_SRC_PATH:-${SCRIPT_DIR}/internvla_a1_5/src}:${PYTHONPATH:-}"
 
-source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${XPL_ROOT}/utils/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 exec env \
     PYTHONWARNINGS=ignore::UserWarning \

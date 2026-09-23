@@ -22,9 +22,8 @@ yaml_file="${ROOT_DIR}/XPolicyLab/policy/${policy_name}/deploy.yml"
 
 echo "[SERVER] policy=${policy_name}, task=${task_name}, port=${policy_server_port}"
 
-CONDA_BASE="$(conda info --base)"
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate "${policy_conda_env}"
+source "${UTILS_DIR}/activate_env.sh"
+xpl_activate_env "${policy_conda_env}" "${SCRIPT_DIR}" "${yaml_file}"
 
 export PYTHONPATH="${XR1_ROOT}:${PYTHONPATH:-}"
 

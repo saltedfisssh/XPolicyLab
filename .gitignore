@@ -5,7 +5,8 @@
 .claude/*
 !.claude/skills
 **/.venv/**
-**/checkpoints/**
+# Ignore checkpoint directories and local symlinks to downloaded weights.
+**/checkpoints
 train_out/
 checkpoints/
 runs/

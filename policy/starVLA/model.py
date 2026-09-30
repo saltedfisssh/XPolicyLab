@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import sys
 from pathlib import Path
+import sys
 from typing import Any
 
 import cv2
@@ -13,13 +13,13 @@ from XPolicyLab.utils.process_data import (
     pack_robot_state,
     unpack_robot_state,
 )
+
 from .runtime_config import (
     parse_bool,
     resolve_checkpoint_framework,
     resolve_include_state,
     validate_server_runtime_contract,
 )
-
 
 _CUR_DIR = Path(__file__).resolve().parent
 
@@ -146,6 +146,7 @@ class Model(ModelTemplate):
         self.obs_by_env: dict[int, dict[str, Any]] = {}
         self.action_chunks_by_env: dict[int, np.ndarray] = {}
         self.step_by_env: dict[int, int] = {}
+        self.instruction_keys_by_env: dict[int, tuple[Any, str]] = {}
         self._latest_env_idx_list = [0]
 
         print(
@@ -170,6 +171,12 @@ class Model(ModelTemplate):
             instruction = instruction[0] if instruction else ""
         if instruction in (None, ""):
             instruction = self.model_cfg.get("task_name", "")
+        current_subtask = observation.get("current_subtask")
+        if current_subtask is not None:
+            if not isinstance(current_subtask, str) or not current_subtask.strip():
+                raise ValueError("current_subtask must be a nonempty string.")
+            task_goal = observation.get("task_goal", instruction)
+            instruction = f"{task_goal}\nCurrent subtask: {current_subtask}"
 
         converted_obs = {
             "lang": str(instruction),
@@ -199,8 +206,16 @@ class Model(ModelTemplate):
         self._latest_env_idx_list = []
         for obs in obs_list:
             env_idx = int(obs.get("env_idx", 0))
+            converted = self._convert_obs(obs)
+            # IDs distinguish repeated identical text in different atomic steps.
+            # Language changes also invalidate chunks for legacy providers.
+            instruction_key = (obs.get("subtask_id"), converted["lang"])
+            if self.instruction_keys_by_env.get(env_idx) != instruction_key:
+                self.action_chunks_by_env.pop(env_idx, None)
+                self.step_by_env[env_idx] = 0
+            self.instruction_keys_by_env[env_idx] = instruction_key
             self._latest_env_idx_list.append(env_idx)
-            self.obs_by_env[env_idx] = self._convert_obs(obs)
+            self.obs_by_env[env_idx] = converted
 
     def _infer_chunk(self, env_idx: int) -> np.ndarray:
         if env_idx not in self.obs_by_env:
@@ -254,4 +269,5 @@ class Model(ModelTemplate):
         self.obs_by_env.clear()
         self.action_chunks_by_env.clear()
         self.step_by_env.clear()
+        self.instruction_keys_by_env.clear()
         self._latest_env_idx_list = [0]

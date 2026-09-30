@@ -8,6 +8,14 @@ Shared conventions — argument meanings, checkpoint naming, split-machine deplo
 
 ## Supported Variants
 
+For locally trained subtask-conditioned checkpoints, observations may supply
+`current_subtask` and `subtask_id`, with an optional `task_goal`. The adapter formats
+the language as `<task goal>\nCurrent subtask: <current_subtask>` and discards only
+that environment's cached actions whenever the instruction or subtask identity
+changes. A simulator-side provider must choose the current subtask; the adapter
+does not generate a plan. Without these fields, the existing whole-task instruction
+interface remains available.
+
 | Public name | StarVLA framework registry | Action head |
 |---|---|---|
 | `starVLA-OFT` | `QwenOFT` | MLP regression head over action-token hidden states |
